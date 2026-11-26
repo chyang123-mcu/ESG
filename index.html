@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>2026 ESG 高峰會專題論壇｜IFRS S1/S2 趨勢、碳盤查邊界與永續財務化實務</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* 2. CJK-first font stacks paired with Briefing editorial typography */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.01em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --warning: #b45309;
+      --tag-bg: #f5e6c4;
+      --secondary-soft: #e8f1f4;
+      --positive-soft: #e6f2ec;
+      --error-soft: #fbeae8;
+      --border-subtle-btn: #c8c4b8;
+
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: var(--heading-tracking);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin-bottom: var(--space-md);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      margin-bottom: var(--space-sm);
+    }
+    .section-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Navigation Anchor Strip (non-sticky, clean editorial index) */
+    .quick-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-xl);
+    }
+    .index-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .index-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Crisp white bordered figure cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card .card-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.18;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.48;
+      margin: 0;
+    }
+
+    /* Warm stone aside callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Asymmetric Narrative Split */
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Interactive Tabs / Track Switcher (embedded inside section, not page-level) */
+    .panel-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .pill-btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle-btn);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .pill-btn[aria-pressed="true"],
+    .pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pill-btn-gold.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Tag badge */
+    .tag-chip {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-chip.pine {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-chip.slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-chip.brick {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* S2 4-Amendment Comparison Cards */
+    .amendment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .amendment-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .amendment-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .amendment-card h4 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .amendment-diff {
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .diff-old {
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 0.4rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .diff-new {
+      color: var(--on-surface);
+      background: var(--positive-soft);
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--positive);
+    }
+
+    /* Scope 1-2-3 Interactive Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .sim-controls-group {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .sim-control-block {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+    .sim-control-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .segmented-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border-subtle-btn);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Live Stacked Emission Meter */
+    .scope-bar-track {
+      height: 44px;
+      width: 100%;
+      display: flex;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      margin: var(--space-md) 0;
+    }
+    .scope-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: width var(--dur-long) var(--ease-out);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .scope-seg-1 { background: var(--data-1); }
+    .scope-seg-2 { background: var(--data-3); }
+    .scope-seg-3 { background: var(--data-2); color: var(--on-primary-container); }
+
+    .scope-legend {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .legend-item {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--data-1);
+    }
+    .legend-item.s2 { border-left-color: var(--data-3); }
+    .legend-item.s3 { border-left-color: var(--data-2); }
+    .legend-item .l-title {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .legend-item .l-val {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Trap Lab Cards */
+    .trap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .slider-wrap {
+      margin: var(--space-md) 0;
+    }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    /* Measurement Framework Ladder */
+    .ladder-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .ladder-row {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .ladder-rank {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      text-align: center;
+      padding: 0.35rem 0;
+      border-radius: var(--rounded);
+    }
+
+    /* Policy Table & Chart */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+    }
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9rem;
+    }
+    table.briefing-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+    }
+    table.briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.briefing-table td.num, table.briefing-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+    }
+
+    /* 5-Step Financialization Stepper */
+    .stepper-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .step-node {
+      min-height: 60px;
+      padding: var(--space-sm);
+      border: var(--card-border);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-node:hover {
+      background: var(--surface-container-high);
+    }
+    .step-node[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-node .s-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .step-node[aria-selected="true"] .s-num {
+      color: var(--primary-container);
+    }
+    .step-node .s-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Case Study Matrix (Opportunities vs Risks) */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .matrix-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--positive);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .matrix-card.risk {
+      border-top-color: var(--error);
+    }
+    .matrix-metric {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Collapsible details */
+    details.inline-detail {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.inline-detail summary {
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--secondary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    details.inline-detail[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Container & Responsive rules */
+    @container (max-width: 680px) {
+      .sim-layout { grid-template-columns: 1fr; }
+      .scope-legend { grid-template-columns: 1fr; }
+      .stepper-rail { grid-template-columns: 1fr; }
+      .ladder-row { grid-template-columns: 44px minmax(0, 1fr); }
+      .ladder-row .tag-chip { grid-column: 2; justify-self: start; }
+    }
+
+    @media (max-width: 820px) {
+      .asymmetric-split { grid-template-columns: 1fr; }
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md) var(--space-md) var(--space-2xl); gap: var(--space-xl); }
+      .stepper-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .scope-legend { grid-template-columns: 1fr; }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / DOSSIER MASTHEAD -->
+    <header class="reveal visible">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">2026 ESG SUMMIT · DOSSIER</span>
+          <span class="dossier-meta">財團法人會計研究發展基金會 × 銘傳大學 · 11/07 專題論壇</span>
+        </div>
+        <span class="dossier-meta">IFRS S1 / S2 · ISSA 5000 · 年報永續專章</span>
+      </div>
+
+      <h1 class="hero-title">引領會計永續新局：IFRS S1 與 S2 推動趨勢、範疇一二三邊界比較與企業財務化實務</h1>
+      <p class="standfirst">從鄭丁旺主任委員解構 ISSB 過去三年的阻力與務實修訂，到範疇一二三揭露陷阱、金管會 2026 年政策微調，以及中華電信提早試行年報永續專章的跨部門實戰經驗。</p>
+
+      <nav class="quick-index" aria-label="論壇主題導覽">
+        <a class="index-link" href="#sec-issb"><span class="index-num">01</span>鄭丁旺主委：ISSB 推動與 S2 修訂</a>
+        <a class="index-link" href="#sec-scope"><span class="index-num">02</span>範疇一二三互動比較模擬器</a>
+        <a class="index-link" href="#sec-policy"><span class="index-num">03</span>金管會路徑調整與財務化五步驟</a>
+        <a class="index-link" href="#sec-case"><span class="index-num">04</span>中華電信實戰與座談結論</a>
+      </nav>
+
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <span class="card-kicker">01 / 全球推動策略</span>
+          <div class="value">雙軌並進</div>
+          <p class="desc">ISSB 針對「重大性、預期財務影響、碳排」發布 3 大教育文件，並務實修正 S2 四項高成本條款。</p>
+        </article>
+        <article class="figure-card">
+          <span class="card-kicker">02 / 台股政策覆蓋</span>
+          <div class="value">87% 市值 · 96% 碳排</div>
+          <p class="desc">資本額 20 億元以上約 535 家上市櫃公司率先接軌，已涵蓋絕大多數經濟與排放權重。</p>
+        </article>
+        <article class="figure-card">
+          <span class="card-kicker">03 / 確信準則變革</span>
+          <div class="value">ISSA 5000</div>
+          <p class="desc">國內審議中達 804 條，將取代 3410 與 3000 號永續部分，適用不限會計師之「職業人員」。</p>
+        </article>
+        <article class="figure-card">
+          <span class="card-kicker">04 / 企業試行成效</span>
+          <div class="value">年省 1.86 億</div>
+          <p class="desc">中華電信提早一年預演，鑑別 3 大商機與 3 大風險，並導入內部碳費連動高階薪酬。</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: 鄭丁旺主委專題演講 -->
+    <section id="sec-issb" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 01 · ISSB PRIORITIES</span>
+          <span class="dossier-meta">主講：永續準則委員會 鄭丁旺 主任委員</span>
+        </div>
+        <span class="dossier-meta">EDUCATIONAL MATERIALS &amp; S2 AMENDMENTS</span>
+      </div>
+
+      <div class="asymmetric-split">
+        <div>
+          <h2 class="section-title">全球推行阻力超出預期，ISSB 轉向「降低成本」與「整合教育文件」</h2>
+          <p>鄭丁旺主任委員在首場專題演講中指出，過去三年國際永續準則理事會（ISSB）傾全力推動 IFRS S1 與 S2，期望建立全球共通基準（Baseline），但在各國司法管轄區遭遇龐大阻力，真正「完全採用（Full Adoption）」的國家並不多。</p>
+          <p>相較之下，台灣由金管會統籌推動，在國際進度評比居於前段班（Top）。然而台灣屬於「多頭馬車」分工——碳管理歸屬環境部，亦牽涉經濟部與內政部，跨部會協調並不容易；鄭主委並特別提醒，台灣不能只埋頭苦幹，更需要將實質成果對外宣傳（Publicity），讓國際看見。</p>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-title">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            <span>為何新議題不叫 S3 / S4，而改稱「實務聲明書」？</span>
+          </div>
+          <p style="font-size: 0.92rem;">在較低優先項目（Lower Focus）中，ISSB 自 2024 年起研議「自然相關（Nature-related）」與「勞工相關（Workforce-related）」揭露，但決定以<strong>實務聲明書（Practice Statements）</strong>發布而非新增準則號次。主因 S1 已涵蓋這兩類風險，改採聲明書可補充細節而不干擾當前 S1/S2 推行，同時保留未來擴充彈性。</p>
+          <p style="font-size: 0.88rem; color: var(--on-surface-variant);">註：自然相關草案已採納 TNFD 的 LEAP 四步驟（Locate、Evaluate、Assess、Prepare），並將「環境資產」修正為「環境資源（Environmental Resource）」；原「人力資本」則因過於籠統改稱「勞工相關揭露」。</p>
+        </aside>
+      </div>
+
+      <!-- Interactive Educational Materials Explorer -->
+      <div class="panel-box" style="margin-top: var(--space-lg);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <h3 style="font-size: var(--subhead-size);">高優先工作一：三大教育文件如何把「What / How / Why」串成實戰指南</h3>
+          <span class="tag-chip slate">點擊切換三大文件重點</span>
+        </div>
+        <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">準則本文只寫規定（What）、實施指引寫做法（How）、結論基礎寫在最後說明理由（BC / Why），導致編製者極難對照閱讀。ISSB 因此依主題將三者整合為教育文件。</p>
+
+        <div class="control-row" role="tablist" aria-label="ISSB 教育文件分類">
+          <button type="button" class="pill-btn active" id="edu-btn-1" onclick="selectEduDoc(1)" aria-pressed="true">01 重大資訊篩選</button>
+          <button type="button" class="pill-btn" id="edu-btn-2" onclick="selectEduDoc(2)" aria-pressed="false">02 預期財務影響與比例原則</button>
+          <button type="button" class="pill-btn" id="edu-btn-3" onclick="selectEduDoc(3)" aria-pressed="false">03 S2 氣候與溫室氣體邏輯</button>
+        </div>
+
+        <div id="edu-detail-panel" aria-live="polite"></div>
+      </div>
+
+      <!-- S2 Four Amendments -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);">高優先工作二：回應各國成本痛點，IFRS S2 溫室氣體排放四大務實修正</h3>
+        <p style="font-size: 0.94rem; color: var(--on-surface-variant);">在「不重大降低資訊對投資人有用性」的前提下，ISSB 透過試點顧問小組評估後，正式針對四項推不動的條款放寬讓步，協助各司法管轄區排除拖延藉口。</p>
+
+        <div class="amendment-grid">
+          <article class="amendment-card">
+            <div class="amendment-card-head">
+              <h4>01 限縮範疇三類別 15（投資）</h4>
+              <span class="tag-chip pine">金融業減壓</span>
+            </div>
+            <div class="amendment-diff">
+              <div class="diff-old"><strong>原痛點：</strong>須計算所有投資、保險承保、投行承銷及衍生工具碳排，實務無一致方法論。</div>
+              <div class="diff-new"><strong>修訂後：</strong>僅限「投融資排放（權益與債權）」；正式排除保險承保、資本市場承銷（Facilitated Emissions）及衍生工具。</div>
+            </div>
+          </article>
+
+          <article class="amendment-card">
+            <div class="amendment-card-head">
+              <h4>02 開放 GICS 以外行業分類</h4>
+              <span class="tag-chip pine">免除高額授權費</span>
+            </div>
+            <div class="amendment-diff">
+              <div class="diff-old"><strong>原痛點：</strong>強制採用 S&amp;P 全球行業分類標準（GICS），授權費用昂貴且既有系統重分類成本極高。</div>
+              <div class="diff-new"><strong>修訂後：</strong>允許改採歐盟等當地常用分類系統，只要能支持可比性與轉型風險評估即可。</div>
+            </div>
+          </article>
+
+          <article class="amendment-card">
+            <div class="amendment-card-head">
+              <h4>03 放寬 GWP 暖化潛勢指標</h4>
+              <span class="tag-chip pine">兼顧長短壽命氣體</span>
+            </div>
+            <div class="amendment-diff">
+              <div class="diff-old"><strong>原痛點：</strong>甲烷壽命僅 12 年但 20 年 GWP 達 81–83 倍、100 年僅 27–30 倍，單一採用 GWP 具爭議。</div>
+              <div class="diff-new"><strong>修訂後：</strong>若轄區法規採其他科學指標，如全球氣溫潛勢（GTP），ISSB 予以接受。</div>
+            </div>
+          </article>
+
+          <article class="amendment-card">
+            <div class="amendment-card-head">
+              <h4>04 放寬 GHG Protocol 強制要求</h4>
+              <span class="tag-chip pine">銜接台灣 ISO 體系</span>
+            </div>
+            <div class="amendment-diff">
+              <div class="diff-old"><strong>原痛點：</strong>強制使用 GHG Protocol，與台灣及多國長期訓練的 ISO 14064／GRI 體系衝突。</div>
+              <div class="diff-new"><strong>修訂後：</strong>正式允許各國沿用 ISO 14064 等既有當地盤查標準，降低重複轉換成本。</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: 範疇一二三互動比較模擬器 -->
+    <section id="sec-scope" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 02 · SCOPE 1-2-3 SIMULATOR</span>
+          <span class="dossier-meta">邊界分類比較與兩大計算陷阱</span>
+        </div>
+        <span class="dossier-meta">INTERACTIVE BOUNDARY MODEL</span>
+      </div>
+
+      <h2 class="section-title">為何 IFRS S2 要求範疇一、二、三「必須同時揭露、缺一不可」？</h2>
+      <p class="section-lede">鄭丁旺主委強調，兩家總碳排完全相同的企業，可能因為「自製或外購」、「採用控制法或權益法」以及「製造業或金融業」的結構差異，使排放落入截然不同的範疇。下方互動模擬器可即時切換三項結構變因，觀察排放結構如何位移。</p>
+
+      <div class="panel-box">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <strong style="font-size: 0.95rem;">快速載入論壇對照情境：</strong>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            <button type="button" class="pill-btn pill-btn-gold" onclick="applySimPreset('mfg_inhouse')">情境 A：自製製造業（營運控制）</button>
+            <button type="button" class="pill-btn" onclick="applySimPreset('mfg_outsource')">情境 B：外包代工品牌（無控制權）</button>
+            <button type="button" class="pill-btn" onclick="applySimPreset('finance')">情境 C：台灣金控金融業</button>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-controls-group">
+            <div class="sim-control-block">
+              <span class="sim-control-label">1. 所處行業特性（產業本質差異）</span>
+              <div class="segmented-pair">
+                <button type="button" class="seg-btn" id="btn-ind-mfg" onclick="setSimParam('industry', 'mfg')" aria-pressed="true">製造業（工廠生產）</button>
+                <button type="button" class="seg-btn" id="btn-ind-fin" onclick="setSimParam('industry', 'fin')" aria-pressed="false">金融／金控業</button>
+              </div>
+            </div>
+
+            <div class="sim-control-block" id="ctrl-ops-block">
+              <span class="sim-control-label">2. 營運模式（同一產品之生產方式）</span>
+              <div class="segmented-pair">
+                <button type="button" class="seg-btn" id="btn-ops-inhouse" onclick="setSimParam('ops', 'inhouse')" aria-pressed="true">完全自製生產</button>
+                <button type="button" class="seg-btn" id="btn-ops-outsource" onclick="setSimParam('ops', 'outsource')" aria-pressed="false">外包／外購零件</button>
+              </div>
+            </div>
+
+            <div class="sim-control-block">
+              <span class="sim-control-label">3. 衡量做法（Measurement Approach · 關係企業邊界）</span>
+              <div class="segmented-pair">
+                <button type="button" class="seg-btn" id="btn-app-control" onclick="setSimParam('approach', 'control')" aria-pressed="true">營運控制法（100% 納入）</button>
+                <button type="button" class="seg-btn" id="btn-app-equity" onclick="setSimParam('approach', 'equity')" aria-pressed="false">無控制權／僅投資歸類</button>
+              </div>
+            </div>
+          </div>
+
+          <div aria-live="polite">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-xs);">
+              <h3 id="sim-title" style="font-size: 1.2rem;">製造業 × 完全自製 × 營運控制法</h3>
+              <span class="tag-chip slate" id="sim-badge">比較基準：總量 100%</span>
+            </div>
+
+            <div class="scope-bar-track" role="img" aria-label="範疇一二三排放比例長條圖">
+              <div class="scope-seg scope-seg-1" id="bar-s1" style="width: 55%;">範疇一 55%</div>
+              <div class="scope-seg scope-seg-2" id="bar-s2" style="width: 30%;">範疇二 30%</div>
+              <div class="scope-seg scope-seg-3" id="bar-s3" style="width: 15%;">範疇三 15%</div>
+            </div>
+
+            <div class="scope-legend">
+              <div class="legend-item">
+                <div class="l-title">範疇一（直接排放）</div>
+                <div class="l-val" id="val-s1">55%</div>
+              </div>
+              <div class="legend-item s2">
+                <div class="l-title">範疇二（外購能源間接）</div>
+                <div class="l-val" id="val-s2">30%</div>
+              </div>
+              <div class="legend-item s3">
+                <div class="l-title">範疇三（價值鏈與投融資）</div>
+                <div class="l-val" id="val-s3">15%</div>
+              </div>
+            </div>
+
+            <div class="aside-box" style="margin-top: var(--space-sm);">
+              <div class="aside-title" id="sim-insight-title">為什麼會呈現這個比例？</div>
+              <p id="sim-insight-text" style="font-size: 0.92rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Classic Calculation Traps from Dr. Cheng -->
+      <div class="trap-grid">
+        <article class="panel-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+            <h3 style="font-size: 1.15rem;">陷阱實驗一：總量（Gross）vs. 淨額（Net）</h3>
+            <span class="tag-chip brick">S2 強制揭露總量</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">若企業總排放 <strong>100 萬公噸</strong>，購買 <strong>20 萬公噸</strong>碳權或造林移除後，可否對外只報告淨排放 80 萬噸？切換模式檢視風險差異。</p>
+
+          <div class="segmented-pair" style="margin: var(--space-md) 0;">
+            <button type="button" class="seg-btn" id="btn-gross-mode" onclick="toggleGrossTrap('gross')" aria-pressed="true">S2 規定：總量基礎（100 萬噸）</button>
+            <button type="button" class="seg-btn" id="btn-net-mode" onclick="toggleGrossTrap('net')" aria-pressed="false">錯誤做法：僅看淨額（80 萬噸）</button>
+          </div>
+
+          <div id="gross-trap-output" class="aside-box" aria-live="polite"></div>
+        </article>
+
+        <article class="panel-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+            <h3 style="font-size: 1.15rem;">陷阱實驗二：排放強度 vs. 絕對總排</h3>
+            <span class="tag-chip brick">效率改善 ≠ 風險下降</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">鄭主委舉例：製程改良使每件產品排碳降至 <strong>60%</strong>，但若總產量同步擴張，絕對碳排放與轉型壓力究竟上升或下降？拖動產量倍數測試：</p>
+
+          <div class="slider-wrap">
+            <div class="slider-label-row">
+              <label for="slider-volume">企業總產量倍數（基準 = 1.0×）</label>
+              <span id="label-volume" style="font-family: var(--font-label); color: var(--secondary);">2.0×（產量翻倍）</span>
+            </div>
+            <input type="range" id="slider-volume" min="0.5" max="2.5" step="0.1" value="2.0" oninput="updateIntensityTrap(this.value)">
+          </div>
+
+          <div id="intensity-trap-output" class="aside-box" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <!-- Measurement Framework Priority Ladder -->
+      <div class="panel-box" style="margin-top: var(--space-lg);">
+        <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);">別混淆！「衡量做法」與「衡量架構（Measurement Framework）」</h3>
+        <p style="font-size: 0.92rem; color: var(--on-surface-variant);">衡量做法決定組織邊界（控制法 vs. 權益法）；而當編製範疇三資料需要採用估計與假設時，IFRS S2 要求企業依下列「衡量架構」輸入值四項屬性排序選用：</p>
+
+        <div class="ladder-list">
+          <div class="ladder-row">
+            <span class="ladder-rank">優先 01</span>
+            <div><strong>直接衡量資料</strong>（如機台直接安裝感測儀器量測）優於 <strong>間接衡量</strong>（以運轉時數 × 排放係數估算）。</div>
+            <span class="tag-chip pine">實測優先</span>
+          </div>
+          <div class="ladder-row">
+            <span class="ladder-rank">優先 02</span>
+            <div><strong>價值鏈初級資料（Primary Data）</strong>（公司與供應商實際活動數據）優於 <strong>同業平均次級資料</strong>。</div>
+            <span class="tag-chip slate">真實軌跡</span>
+          </div>
+          <div class="ladder-row">
+            <span class="ladder-rank">優先 03</span>
+            <div><strong>即時性資料（當年度營運數據）</strong> 優於 <strong>歷史性資料</strong>（延用去年舊數據調整）。</div>
+            <span class="tag-chip slate">當期反映</span>
+          </div>
+          <div class="ladder-row">
+            <span class="ladder-rank">優先 04</span>
+            <div><strong>已驗證資料（Verified / Assured）</strong> 優於 <strong>未經第三方驗證之資料</strong>。</div>
+            <span class="tag-chip pine">可信度高</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: 金管會接軌路徑與永續財務化實務 -->
+    <section id="sec-policy" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 03 · POLICY &amp; FINANCIALIZATION</span>
+          <span class="dossier-meta">黃仲豪 副局長 · 謝建新 主委 · 陳盈州 &amp; 李宜樺 會計師</span>
+        </div>
+        <span class="dossier-meta">ROADMAP &amp; COSO ICSR</span>
+      </div>
+
+      <h2 class="section-title">金管會 2026 年政策微調：抓大放小，將永續精準串接會計財務系統</h2>
+      <p class="section-lede">考量歐盟 Omnibus 方案將永續揭露對象大幅縮減約 90%，金管會證期局亦於 2026 年 9 月 23 日攜手環境部微調中小型上市櫃公司（資本額 20 億元以下）過渡措施——以「範圍縮、內容減、時程拉、確信少」緩解負擔，同時確保市場主體覆蓋不失真。</p>
+
+      <div class="asymmetric-split">
+        <div class="panel-box">
+          <h3 style="font-size: 1.15rem; margin-bottom: var(--space-xs);">台灣上市櫃公司規模分布 vs. 市值與碳排覆蓋率</h3>
+          <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">資本額 20 億元以上雖僅佔上市櫃家數 27%，卻已囊括近九成市值與 96% 碳排放量。</p>
+          <div class="chart-box" style="min-height: 290px;">
+            <canvas id="policyCoverageChart" aria-label="台灣上市櫃公司家數、市值與溫室氣體排放占比長條圖"></canvas>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>政策調節面向</th>
+                <th>資本額 20 億以下緩解作法（約 1,435 家）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>適用範圍（範）</strong></td>
+                <td>原則豁免強制揭露，但若屬「環境部納管碳排大戶」仍不排除；同時鼓勵自願先行。</td>
+              </tr>
+              <tr>
+                <td><strong>揭露內容（內）</strong></td>
+                <td>S1 氣候以外永續議題延後兩年準備；範疇三（Scope 3）暫改為自願揭露。</td>
+              </tr>
+              <tr>
+                <td><strong>申報時程（時）</strong></td>
+                <td>提供兩年過渡緩衝，暫不強制與財報同日申報，可延後至股東會前隨年報申報。</td>
+              </tr>
+              <tr>
+                <td><strong>確信要求（確）</strong></td>
+                <td>減輕確信量能負擔，個體報告部分先行省略，並結合環境部提供產業通用參數工具。</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <details class="inline-detail">
+            <summary>延伸閱讀：審計確信新準則 ISSA 5000 與 570 號修正重點（謝建新主委）</summary>
+            <p style="font-size: 0.88rem;"><strong>ISSA 5000 永續確信準則：</strong>預計 2026 年底前國內正式發布（共 804 條，將取代 3410 溫盤確信及 3000 號中的永續部分），僅適用於「認證案件」（受查者須先自評並出具聲明書），並規範兩大重點：(1) 適用對象稱「職業人員」而非限會計師，但須遵守同等職業道德與品質管理制度；(2) 強制檢視企業「蒐集永續資訊的內部流程」，若無系統化流程則不得承接，且涵蓋價值鏈組成分子「一對多（One-to-many）報告」。</p>
+            <p style="font-size: 0.88rem;"><strong>570 號繼續經營準則：</strong>評估期間從「資產負債表日後 12 個月」延展為「財報核准日後 12 個月」，即使極賺錢公司亦須進行流動性與繼續經營評估，並於查核報告獨立增設「繼續經營段」。</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- 5-Step Financialization Interactive Stepper -->
+      <div class="panel-box" style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <h3 style="font-size: var(--subhead-size);">永續風險如何轉化為財報數字？實務五步驟操作藍圖</h3>
+          <span class="tag-chip slate">整合 IFRS S1 × COSO ICSR × 企業財會路徑</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">李宜樺會計師與陳盈州會計師於座談中指出，IFRS S1 的精髓在於透過「事件鏈」串聯永續與財務部門，並以 COSO 內控確保資料可追溯。點擊下方五步驟檢視「碳定價／節能」與「水資源」實例：</p>
+
+        <div class="stepper-rail" role="tablist" aria-label="永續財務化五步驟">
+          <button type="button" class="step-node" id="step-btn-1" onclick="selectFinStep(1)" aria-selected="true">
+            <span class="s-num">STEP 01</span>
+            <span class="s-name">辨認風險與機會</span>
+          </button>
+          <button type="button" class="step-node" id="step-btn-2" onclick="selectFinStep(2)" aria-selected="false">
+            <span class="s-num">STEP 02</span>
+            <span class="s-name">傳導機制分析</span>
+          </button>
+          <button type="button" class="step-node" id="step-btn-3" onclick="selectFinStep(3)" aria-selected="false">
+            <span class="s-num">STEP 03</span>
+            <span class="s-name">時間區間界定</span>
+          </button>
+          <button type="button" class="step-node" id="step-btn-4" onclick="selectFinStep(4)" aria-selected="false">
+            <span class="s-num">STEP 04</span>
+            <span class="s-name">財會科目與內控</span>
+          </button>
+          <button type="button" class="step-node" id="step-btn-5" onclick="selectFinStep(5)" aria-selected="false">
+            <span class="s-num">STEP 05</span>
+            <span class="s-name">量化揭露與追縱</span>
+          </button>
+        </div>
+
+        <div id="fin-step-panel" class="aside-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: 標竿企業實戰：中華電信案例與座談結論 -->
+    <section id="sec-case" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 04 · CASE STUDY &amp; GOVERNANCE</span>
+          <span class="dossier-meta">中華電信 許文馨 財務長 × 王怡心 董事長主持總結</span>
+        </div>
+        <span class="dossier-meta">REAL-WORLD IMPLEMENTATION</span>
+      </div>
+
+      <h2 class="section-title">提早一年試行永續專章的實戰告白：推動關鍵不在財會，而在「前線營運部門」</h2>
+      <p class="section-lede">中華電信比法規提早一年試行編製 2024 永續報告專章，並於 2026 年 2 月 26 日與財報同步進董事會、5 月 8 日隨年報申報。許文馨財務長在座談中分享了大型集團（6 大事業體、17 個營運處、2 萬名員工）落地過程中最真實的阻礙與收穫。</p>
+
+      <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+        <article class="figure-card">
+          <span class="card-kicker">實務洞見 01 / 組織推進</span>
+          <div class="value" style="font-size: 1.25rem;">前線做主、財會複核</div>
+          <p class="desc">會計部門常反彈「科目不是為永續而設」；真正懂業務數據的是前線營運單位，應培訓其財會意識並由財會把關。</p>
+        </article>
+        <article class="figure-card">
+          <span class="card-kicker">實務洞見 02 / 關帳時效</span>
+          <div class="value" style="font-size: 1.25rem;">2 月底同步的估計難題</div>
+          <p class="desc">年報專章須於 2 月進董事會，年底 12 月電費帳單往往尚未寄達，實務必須建立碳盤查月底合理估計機制。</p>
+        </article>
+        <article class="figure-card">
+          <span class="card-kicker">實務洞見 03 / 方法論落差</span>
+          <div class="value" style="font-size: 1.25rem;">工程顧問 vs. 會計體系</div>
+          <p class="desc">前線在談 Scope 3 與 Scope 1 內部沖銷時，工程顧問與會計準則對邊界與方法論常不一致，亟需統一指引。</p>
+        </article>
+        <article class="figure-card">
+          <span class="card-kicker">實務洞見 04 / 意外紅利</span>
+          <div class="value" style="font-size: 1.25rem;">橫向打通母子公司</div>
+          <p class="desc">過去各自獨立的部門與子公司，因為編製永續專章需要跨單位數據協作，反而創造強大的組織橫向串聯。</p>
+        </article>
+      </div>
+
+      <!-- Filterable Opportunities vs Risks Matrix -->
+      <div class="panel-box">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <h3 style="font-size: var(--subhead-size);">中華電信鑑別之「三大永續機會 × 三大永續風險」財務影響矩陣</h3>
+          <div style="display: flex; gap: var(--space-xs);">
+            <button type="button" class="pill-btn active" id="mx-all" onclick="filterMatrix('all')" aria-pressed="true">全部顯示 (6)</button>
+            <button type="button" class="pill-btn" id="mx-opp" onclick="filterMatrix('opp')" aria-pressed="false">僅看機會 (3)</button>
+            <button type="button" class="pill-btn" id="mx-risk" onclick="filterMatrix('risk')" aria-pressed="false">僅看風險 (3)</button>
+          </div>
+        </div>
+
+        <div class="matrix-grid" id="matrix-grid">
+          <article class="matrix-card" data-kind="opp">
+            <span class="tag-chip pine">機會 01 · 營收動能</span>
+            <div class="matrix-metric">營收佔比 6%–10%</div>
+            <h4>數位韌性商機</h4>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant);">協助政府與企業因應永續轉型與數位基礎設施升級，帶動核心數位韌性服務收入。</p>
+          </article>
+
+          <article class="matrix-card" data-kind="opp">
+            <span class="tag-chip pine">機會 02 · 防災通訊</span>
+            <div class="matrix-metric">營收佔比 6%–8%</div>
+            <h4>氣候韌性商機</h4>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant);">極端氣候與颱風導致傳統網路斷訊時，帶動低軌／同步衛星與雲端備援服務需求。</p>
+          </article>
+
+          <article class="matrix-card" data-kind="opp">
+            <span class="tag-chip pine">機會 03 · 內部降本</span>
+            <div class="matrix-metric">年省電費 1.86 億元</div>
+            <h4>科技減碳與能源效率</h4>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant);">搭配「內部碳費」計算與節能改善基金，激勵各營運單位採購節能設備、大幅壓低用電。</p>
+          </article>
+
+          <article class="matrix-card risk" data-kind="risk">
+            <span class="tag-chip brick">風險 01 · 轉型風險</span>
+            <div class="matrix-metric">2045 提前淨零目標</div>
+            <h4>淨零轉型資本支出壓力</h4>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant);">承諾較國家 2050 淨零目標提前五年於 2045 達標，須持續承擔採購綠電與設備汰換成本。</p>
+          </article>
+
+          <article class="matrix-card risk" data-kind="risk">
+            <span class="tag-chip brick">風險 02 · 實體風險</span>
+            <div class="matrix-metric">外部電網斷電連鎖效應</div>
+            <h4>天災停電與數位韌性挑戰</h4>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant);">通訊中斷常非基地台損壞，而是台電外部停電所致，須投入柴油發電與備援電力維運支出。</p>
+          </article>
+
+          <article class="matrix-card risk" data-kind="risk">
+            <span class="tag-chip brick">風險 03 · 治理紅線</span>
+            <div class="matrix-metric">核心信任成本</div>
+            <h4>資安風險與隱私外洩</h4>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant);">電信與雲端服務高度仰賴資安與個資防護，須將資安治理直接納入風險與預算管理。</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Final Policy Synthesis: 3 C's -->
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <div class="aside-title">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>論壇結語：永續專章的三層演進（黃仲豪副局長 3C 總結）</span>
+        </div>
+        <p style="font-size: 0.95rem;">提高年報法律位階（納入證券交易法規範並經董事會通過）只是起點。企業推動永續揭露應超越單純的 <strong>Compliance（法遵合規）</strong>，將其轉化為與投資人及利害關係人對話的 <strong>Communication（溝通工具）</strong>，最終透過內部碳費、高階薪酬連動與資本配置，為企業實現 <strong>Creation of Value（創造長期價值）</strong>。</p>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="source-footer">
+      <div><strong>資料來源與講者彙整</strong></div>
+      <div>整理自「2026 ESG 高峰會｜11/7 專題論壇」（財團法人中華民國會計研究發展基金會與銘傳大學共同主辦）。收錄王怡心董事長致詞與主持、金管會證期局黃仲豪副局長、永續準則委員會鄭丁旺主任委員、審計確信準則委員會謝建新主任委員，以及座談與談人勤業眾信陳盈州會計師、資誠李宜樺會計師、中華電信許文馨財務長之分享內容。</div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Read CSS tokens for Chart.js so zero inline hex values exist in body logic
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // 1. Educational Materials Explorer (Section 01)
+    const EDU_DOCS = {
+      1: {
+        title: `文件一：《永續相關風險與機會及重大資訊之揭露》`,
+        badge: `雙重篩選門檻：攸關 ＋ 重大`,
+        summary: `企業無需將所有 ESG 數據傾巢而出，而應透過嚴謹的判斷程序篩選出真正影響投資人決策的資訊。`,
+        bullets: [
+          `第一關「必須攸關（Must be Relevant）」：合理預期會影響個體未來展望的永續風險或機會，若不攸關，即便金額龐大也不具決策意義。`,
+          `第二關「必須重大（Must be Material）」：該資訊若遺漏、誤述或模糊掩蓋，是否會影響一般用途財務報告主要使用者（投資人、債權人）之決策。`,
+          `程序一致性：強調永續報導與財務報導對「重大性」的定義與判斷程序必須高度一致，避免兩份報告各吹各的調。`
+        ]
+      },
+      2: {
+        title: `文件二：《揭露有關預期財務影響之資訊》與比例原則`,
+        badge: `當期入帳 vs. 短中長期（2-3 / 3-7 / 7-20 年）`,
+        summary: `為避免企業過度追求 100% 精準量化而耗費過高編製成本，ISSB 明確引入「比例原則（Proportionality）」。`,
+        bullets: [
+          `當期 vs. 未來預期：若轉型風險已明顯導致廠房設備須提前報廢，符合財務會計認列標準者（如資產減損、折舊年限縮短），應直接反映於「當期」財務報表；其餘不確定性較高者則歸類於短（2–3 年）、中（3–7 年）、長（7–20 年以上）期預期財務影響。`,
+          `比例原則定義：使用報導日無需過度成本或投入即可取得之合理且可佐證資訊，採取與企業現有技能、能力與資源相稱的方法。`,
+          `三大實務紅線：(1) 不能量化不等於不必揭露，須提供質性資訊；(2) 因與其他風險糾纏（Confounding Effect）無法單獨辨認時，仍應說明並估計總體影響；(3) 目前缺乏能力不代表可永久豁免，企業須逐年提升能力與資源。`
+        ]
+      },
+      3: {
+        title: `文件三：《IFRS S2 氣候相關揭露之溫室氣體排放規定》`,
+        badge: `為何氣候揭露篇幅全在談碳盤查？`,
+        summary: `補齊 S2 本文未明言的因果鏈：為何氣候變遷揭露標準的絕大部分篇幅都在規範溫室氣體盤查與分類。`,
+        bullets: [
+          `氣候因果鏈：企業營運依賴自然界資源，而溫室氣體長年累積導致全球暖化、生態系遭破壞與物種滅絕，進而衍生「實體風險」與「轉型風險」（高碳排企業將被社會與法規迫使轉型低碳經濟，廠房面臨提前報廢）。`,
+          `總量與全範疇原則：強制同時揭露範疇一、二、三，且必須採「絕對總量（Gross）」呈現，禁止扣除碳權只報淨額（Net），亦不能僅報告排放強度（Intensity）。`,
+          `衡量雙概念拆解：明確區分決定組織邊界的「衡量做法（控制法 vs. 權益法）」與規範資料品質優先序的「衡量架構（直接 > 間接、初級 > 次級、即時 > 歷史、已驗證 > 未驗證）」。`
+        ]
+      }
+    };
+
+    function selectEduDoc(id) {
+      const doc = EDU_DOCS[id];
+      const panel = document.getElementById('edu-detail-panel');
+      if (!doc || !panel) return;
+
+      [1, 2, 3].forEach(function (n) {
+        const btn = document.getElementById('edu-btn-' + n);
+        if (btn) {
+          const isActive = n === id;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        }
+      });
+
+      const listHtml = doc.bullets.map(function (b) {
+        return `<li style="margin-bottom: 0.45rem;">${b}</li>`;
+      }).join('');
+
+      panel.innerHTML = `
+        <div class="aside-box">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <strong style="font-size: 1.05rem; color: var(--on-surface);">${doc.title}</strong>
+            <span class="tag-chip">${doc.badge}</span>
+          </div>
+          <p style="font-size: 0.94rem; color: var(--secondary); font-weight: 600; margin-bottom: 0.65rem;">${doc.summary}</p>
+          <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.92rem;">${listHtml}</ul>
+        </div>
+      `;
+    }
+
+    // 2. Scope 1-2-3 Interactive Simulator (Section 02)
+    const simState = {
+      industry: 'mfg',   // 'mfg' | 'fin'
+      ops: 'inhouse',    // 'inhouse' | 'outsource'
+      approach: 'control' // 'control' | 'equity'
+    };
+
+    function applySimPreset(preset) {
+      if (preset === 'mfg_inhouse') {
+        simState.industry = 'mfg';
+        simState.ops = 'inhouse';
+        simState.approach = 'control';
+      } else if (preset === 'mfg_outsource') {
+        simState.industry = 'mfg';
+        simState.ops = 'outsource';
+        simState.approach = 'equity';
+      } else if (preset === 'finance') {
+        simState.industry = 'fin';
+        simState.ops = 'inhouse';
+        simState.approach = 'equity';
+      }
+      renderSimulator();
+    }
+
+    function setSimParam(key, value) {
+      simState[key] = value;
+      renderSimulator();
+    }
+
+    function renderSimulator() {
+      const btnIndMfg = document.getElementById('btn-ind-mfg');
+      const btnIndFin = document.getElementById('btn-ind-fin');
+      const btnOpsIn = document.getElementById('btn-ops-inhouse');
+      const btnOpsOut = document.getElementById('btn-ops-outsource');
+      const btnAppCtrl = document.getElementById('btn-app-control');
+      const btnAppEq = document.getElementById('btn-app-equity');
+      const opsBlock = document.getElementById('ctrl-ops-block');
+
+      if (btnIndMfg) btnIndMfg.setAttribute('aria-pressed', simState.industry === 'mfg' ? 'true' : 'false');
+      if (btnIndFin) btnIndFin.setAttribute('aria-pressed', simState.industry === 'fin' ? 'true' : 'false');
+      if (btnOpsIn) btnOpsIn.setAttribute('aria-pressed', simState.ops === 'inhouse' ? 'true' : 'false');
+      if (btnOpsOut) btnOpsOut.setAttribute('aria-pressed', simState.ops === 'outsource' ? 'true' : 'false');
+      if (btnAppCtrl) btnAppCtrl.setAttribute('aria-pressed', simState.approach === 'control' ? 'true' : 'false');
+      if (btnAppEq) btnAppEq.setAttribute('aria-pressed', simState.approach === 'equity' ? 'true' : 'false');
+
+      if (opsBlock) {
+        opsBlock.style.opacity = simState.industry === 'fin' ? '0.55' : '1';
+      }
+
+      let s1 = 55, s2 = 30, s3 = 15;
+      let title = '';
+      let badge = '';
+      let insightTitle = '';
+      let insightText = '';
+
+      if (simState.industry === 'fin') {
+        if (simState.approach === 'control') {
+          s1 = 2; s2 = 3; s3 = 95;
+          title = `金融／金控業 × 營運控制法（含受控制子公司）`;
+          badge = `自身營運僅約 5% · 投融資佔 95%`;
+          insightTitle = `鄭丁旺主委點評：金融業碳排結構與製造業完全相反`;
+          insightText = `台灣各金控公司自身的範疇一（公務車、冷媒）與範疇二（辦公室用電）合計通常僅佔 2%–5%；高達 90% 以上的碳排全數來自「範疇三類別 15（投融資排放）」。即便採營運控制法納入銀行、保險、證券子公司自用據點，投融資組合仍是絕對核心。`;
+        } else {
+          s1 = 1; s2 = 2; s3 = 97;
+          title = `金融／金控業 × 僅投資／無控制權歸類`;
+          badge = `範疇一＋二約 3% · 範疇三達 97%`;
+          insightTitle = `若不揭露範疇三，金融業看起來幾乎是「零碳排產業」`;
+          insightText = `在此邊界下，金控自有碳排縮減至約 3%，其所融資的高碳排製造業客戶全數列於範疇三。這說明為何 S2 必須要求範疇一二三同時揭露——若漏掉範疇三，投資人完全無法看見金融業面臨的轉型放款風險。`;
+        }
+      } else {
+        // Manufacturing
+        if (simState.ops === 'inhouse' && simState.approach === 'control') {
+          s1 = 55; s2 = 30; s3 = 15;
+          title = `製造業 × 完全自製 × 營運控制法`;
+          badge = `直接製程集中於範疇一（55%）`;
+          insightTitle = `自製廠房＋控制關係企業：碳排全數留在範疇一與二`;
+          insightText = `當企業自行製造產品，且對代工關係企業採「營運控制法」時，關係企業 100% 排放皆須併入本體組織邊界，因此生產製造產生的直接排放（55%）與製程用電（30%）全部顯示在範疇一與範疇二。`;
+        } else if (simState.ops === 'inhouse' && simState.approach === 'equity') {
+          s1 = 42; s2 = 23; s3 = 35;
+          title = `製造業 × 自製為主 × 關聯企業無控制權`;
+          badge = `無控制權關聯企業排放移入範疇三`;
+          insightTitle = `衡量做法一變，同業數據便產生「邊界位移」`;
+          insightText = `若與協力工廠屬於不具控制權之關聯企業投資，該工廠的碳排便不再列入本公司的範疇一與二，而是以「投資排放」身分轉列至範疇三。公司實質產品價值鏈碳足跡不變，但報表分類顯著不同。`;
+        } else if (simState.ops === 'outsource' && simState.approach === 'control') {
+          s1 = 22; s2 = 18; s3 = 60;
+          title = `製造業 × 外包代工 × 營運控制法（含可控子公司）`;
+          badge = `外包零件購置推升範疇三至 60%`;
+          insightTitle = `鄭主委核心例證：自製改外包，範疇一立即大幅轉移至範疇三`;
+          insightText = `同一項產品若改採外包生產再買回零組件（Outsourcing），原本在自家工廠燃燒與製程的「範疇一排放」會瞬間歸零或大減，轉為「範疇三類別一（購買的商品與服務）」。`;
+        } else {
+          s1 = 8; s2 = 12; s3 = 80;
+          title = `輕資產品牌製造 × 全面外包 × 無控制權`;
+          badge = `80% 排放全數落入範疇三`;
+          insightTitle = `若只揭露範疇一二，外包品牌將與自製工廠完全失去可比性`;
+          insightText = `賣出一模一樣的商品、總碳排完全相同，但全面外包的品牌廠在範疇一僅剩 8%，其餘 80% 隱藏在供應鏈範疇三。唯有強制同時揭露範疇一、二、三，投資人才能將自製型與外包型企業放在同一基準上比較。`;
+        }
+      }
+
+      const elTitle = document.getElementById('sim-title');
+      const elBadge = document.getElementById('sim-badge');
+      const elBar1 = document.getElementById('bar-s1');
+      const elBar2 = document.getElementById('bar-s2');
+      const elBar3 = document.getElementById('bar-s3');
+      const elVal1 = document.getElementById('val-s1');
+      const elVal2 = document.getElementById('val-s2');
+      const elVal3 = document.getElementById('val-s3');
+      const elInTitle = document.getElementById('sim-insight-title');
+      const elInText = document.getElementById('sim-insight-text');
+
+      if (elTitle) elTitle.textContent = title;
+      if (elBadge) elBadge.textContent = badge;
+      if (elBar1) {
+        elBar1.style.width = s1 + '%';
+        elBar1.textContent = s1 >= 12 ? `範疇一 ${s1}%` : `${s1}%`;
+      }
+      if (elBar2) {
+        elBar2.style.width = s2 + '%';
+        elBar2.textContent = s2 >= 12 ? `範疇二 ${s2}%` : `${s2}%`;
+      }
+      if (elBar3) {
+        elBar3.style.width = s3 + '%';
+        elBar3.textContent = s3 >= 12 ? `範疇三 ${s3}%` : `${s3}%`;
+      }
+      if (elVal1) elVal1.textContent = s1 + '%';
+      if (elVal2) elVal2.textContent = s2 + '%';
+      if (elVal3) elVal3.textContent = s3 + '%';
+      if (elInTitle) elInTitle.textContent = insightTitle;
+      if (elInText) elInText.textContent = insightText;
+    }
+
+    // Gross vs Net Trap
+    function toggleGrossTrap(mode) {
+      const btnGross = document.getElementById('btn-gross-mode');
+      const btnNet = document.getElementById('btn-net-mode');
+      const out = document.getElementById('gross-trap-output');
+      if (!out) return;
+
+      if (btnGross) btnGross.setAttribute('aria-pressed', mode === 'gross' ? 'true' : 'false');
+      if (btnNet) btnNet.setAttribute('aria-pressed', mode === 'net' ? 'true' : 'false');
+
+      if (mode === 'gross') {
+        out.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem;">
+            <strong style="color: var(--positive);">正確遵循 S2：反映真實曝險 100 萬公噸</strong>
+            <span style="font-family: var(--font-label); font-weight: 700;">1,000,000 tCO₂e</span>
+          </div>
+          <p style="font-size: 0.88rem;">企業真正面臨的碳費、碳稅與轉型汰換壓力取決於「實際排出的 100 萬噸」。20 萬噸碳權（不論來自自然造林、藍碳紅樹林或昂貴的碳捕捉固化）須另外獨立揭露，不能直接沖減總量。</p>
+        `;
+      } else {
+        out.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem;">
+            <strong style="color: var(--error);">錯誤隱蔽風險：僅揭露淨額 80 萬公噸</strong>
+            <span style="font-family: var(--font-label); font-weight: 700; color: var(--error);">800,000 tCO₂e</span>
+          </div>
+          <p style="font-size: 0.88rem;">只看淨排放會誤導投資人以為企業轉型風險降低了 20%。事實上，購買 20 萬噸碳權本身就是一筆持續性的現金流成本，且該碳權的實質減碳有效性（Validity）高度存疑。</p>
+        `;
+      }
+    }
+
+    // Intensity vs Absolute Trap
+    function updateIntensityTrap(volStr) {
+      const vol = parseFloat(volStr);
+      const label = document.getElementById('label-volume');
+      const out = document.getElementById('intensity-trap-output');
+      if (!out) return;
+
+      const unitIntensity = 0.60; // 單位碳排降至 60%
+      const absoluteTotal = Math.round(unitIntensity * vol * 100); // 相對原基準 100%
+
+      if (label) {
+        label.textContent = `${vol.toFixed(1)}×（產量${vol > 1 ? '擴張' : vol < 1 ? '縮減' : '維持基準'}）`;
+      }
+
+      const isHigher = absoluteTotal > 100;
+      const statusColor = isHigher ? 'var(--error)' : 'var(--positive)';
+      const statusText = isHigher
+        ? `警訊：雖單位碳排降至 60%，但產量擴張至 ${vol.toFixed(1)}×，絕對總碳排反而攀升至原來的 ${absoluteTotal}%！`
+        : `合格：單位碳排降至 60% 且產量為 ${vol.toFixed(1)}×，絕對總碳排降至原來的 ${absoluteTotal}%，總體風險確實下降。`;
+
+      out.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem;">
+          <strong style="color: ${statusColor};">${isHigher ? '絕對風險不減反增' : '總量實質下降'}</strong>
+          <span style="font-family: var(--font-label); font-weight: 700; color: ${statusColor};">總排 = ${absoluteTotal}%（原基準 100%）</span>
+        </div>
+        <p style="font-size: 0.88rem;">${statusText}這正是 S2 強調「總量為本、強度為輔」的原因——單看強度指標會掩蓋業務擴張帶來的總體氣候風險。</p>
+      `;
+    }
+
+    // 3. 5-Step Financialization Stepper (Section 03)
+    const FIN_STEPS = {
+      1: {
+        title: `步驟一：辨認永續相關風險與機會（含物理與轉型風險）`,
+        detail: `高階管理層須從治理層級出發，盤點真正攸關公司經營模式與價值鏈的風險與機會。`,
+        example: `<strong>碳定價實務例（李宜樺會計師）：</strong>企業盤點全球營運據點各國碳費與碳稅法規（不同國家碳價不同），將「碳定價法規衝擊」與「高耗能設備汰換需求」列為重大轉型風險；<strong>水資源例（友達光電年報）：</strong>將乾旱缺水列為影響生產排程的重大實體風險。`
+      },
+      2: {
+        title: `步驟二：剖析傳導機制（如何衝擊財報四大面向？）`,
+        detail: `釐清該風險或機會是透過什麼具體商業與營運機制，最終反映於資產負債表、損益表與現金流量表。`,
+        example: `<strong>財務衝擊路徑：</strong>在碳定價下，傳導機制包含「新增溫盤與法規申報費用」、「直接碳費支出」，以及因應策略（採購綠電／憑證、購置節能設備或建廠）所衍生的「資本支出（資產）」、「折舊費用」與「現金流出」。水資源風險則傳導為開發新水源與水回收技術研發費用。`
+      },
+      3: {
+        title: `步驟三：區分當期影響與短、中、長期預期影響`,
+        detail: `明確界定影響落點的時間區間（如短期 2–3 年、中期 3–7 年、長期 7–20 年以上），以及資金來源規劃（包含尚未簽訂合約承諾但已納入策略的撤資、合資或轉型計畫）。`,
+        example: `<strong>會計認列判斷：</strong>若政策與轉型趨勢已極明確導致舊設備提前報廢，須於「當期財報」立即認列減損或縮短折舊年限；若為評估中的再生水廠建置計畫，則揭露於「中期／長期預期財務影響」並說明對未來資本支出的涵義。`
+      },
+      4: {
+        title: `步驟四：對接財會科目與 COSO 永續內控五要素`,
+        detail: `永續報導絕非另起爐灶，而是將財務內控延伸至非財務資訊，確保每筆數字皆具「可追溯性（Audit Trail）」以通過 ISSA 5000 確信檢驗。`,
+        example: `<strong>系統落地改造（陳盈州／李宜樺會計師）：</strong>(1) 增設二、三階會計科目（如獨立紀錄綠電成本與節能資產）；(2) 在「會計手冊（Manual）」明定何謂節能設備；(3) 修改「請採購流程」，於請購單源頭即標記是否屬節能設備，自源頭管控資料品質。`
+      },
+      5: {
+        title: `步驟五：量質併陳揭露與「預期 vs. 實際」年度追蹤`,
+        detail: `依比例原則決定能否合理量化；若因尚在評估或跨風險糾纏無法量化，必須提供質性揭露（如友達光電針對尚在評估之再生水廠所作之質性說明），不可直接略過。`,
+        example: `<strong>董事會與預算閉環：</strong>次年度結算時，董事會與審計／永續委員會須比對「去年揭露之預期財務影響」與「今年實際發生數」是否出現重大差異——差異過大往往代表原定策略未落實或預算執行失準，須即時修正 KPI 與資本支出配置。`
+      }
+    };
+
+    function selectFinStep(stepId) {
+      const item = FIN_STEPS[stepId];
+      const panel = document.getElementById('fin-step-panel');
+      if (!item || !panel) return;
+
+      [1, 2, 3, 4, 5].forEach(function (n) {
+        const btn = document.getElementById('step-btn-' + n);
+        if (btn) btn.setAttribute('aria-selected', n === stepId ? 'true' : 'false');
+      });
+
+      panel.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <strong style="font-size: 1.08rem; color: var(--on-surface);">${item.title}</strong>
+          <span class="tag-chip slate">STEP 0${stepId} / 05</span>
+        </div>
+        <p style="font-size: 0.94rem; margin-bottom: 0.65rem;">${item.detail}</p>
+        <div style="background: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius: var(--rounded); padding: 0.75rem 1rem; font-size: 0.9rem;">
+          ${item.example}
+        </div>
+      `;
+    }
+
+    // 4. Case Study Matrix Filter (Section 04)
+    function filterMatrix(kind) {
+      const btnAll = document.getElementById('mx-all');
+      const btnOpp = document.getElementById('mx-opp');
+      const btnRisk = document.getElementById('mx-risk');
+
+      [
+        { el: btnAll, key: 'all' },
+        { el: btnOpp, key: 'opp' },
+        { el: btnRisk, key: 'risk' }
+      ].forEach(function (obj) {
+        if (obj.el) {
+          const active = obj.key === kind;
+          obj.el.classList.toggle('active', active);
+          obj.el.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      });
+
+      const cards = document.querySelectorAll('#matrix-grid .matrix-card');
+      cards.forEach(function (card) {
+        const cardKind = card.getAttribute('data-kind');
+        const show = kind === 'all' || cardKind === kind;
+        card.style.display = show ? 'block' : 'none';
+      });
+    }
+
+    // 5. Render Chart.js Policy Coverage Chart
+    function initPolicyChart() {
+      const canvas = document.getElementById('policyCoverageChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const cPrimary = getCssToken('--data-1');
+      const cGold = getCssToken('--data-2');
+      const cText = getCssToken('--on-surface');
+      const cMuted = getCssToken('--on-surface-variant');
+      const cGrid = getCssToken('--outline-variant');
+
+      new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: [`上市櫃家數占比`, `台股市值占比`, `溫室氣體總排放占比`],
+          datasets: [
+            {
+              label: `資本額 20 億元以上（約 535 家 · 如期推動）`,
+              data: [27, 87, 96],
+              backgroundColor: cPrimary,
+              borderRadius: 3
+            },
+            {
+              label: `資本額 20 億元以下（約 1,435 家 · 過渡緩解）`,
+              data: [73, 13, 4],
+              backgroundColor: cGold,
+              borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: 'y',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: cText,
+                font: { family: `'Noto Sans TC', sans-serif`, size: 12 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}：${ctx.parsed.x}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              max: 100,
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                callback: function (v) { return v + '%'; }
+              }
+            },
+            y: {
+              stacked: true,
+              grid: { display: false },
+              ticks: {
+                color: cText,
+                font: { family: `'Noto Sans TC', sans-serif`, size: 13, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // 6. Scroll Reveal Observer
+    function initReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      selectEduDoc(1);
+      renderSimulator();
+      toggleGrossTrap('gross');
+      updateIntensityTrap('2.0');
+      selectFinStep(1);
+      initPolicyChart();
+      initReveals();
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
